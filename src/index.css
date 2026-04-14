@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-ios: 24px;
+}
+
+@layer base {
+  :root {
+    --bg-app: #F8FAFC;
+    --text-app: #1E293B;
+    --clay-surface: #FFFFFF;
+    --clay-shadow-light: rgba(255, 255, 255, 1);
+    --clay-shadow-dark: rgba(0, 0, 0, 0.05);
+    --primary: #10B981;
+    --primary-foreground: #FFFFFF;
+    --accent: #D1FAE5;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --shadow-ambient: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+  }
+
+  .dark {
+    --bg-app: #0F172A;
+    --text-app: #F8FAFC;
+    --clay-surface: #1E293B;
+    --clay-shadow-light: rgba(255, 255, 255, 0.03);
+    --clay-shadow-dark: rgba(0, 0, 0, 0.4);
+    --primary: #10B981;
+    --primary-foreground: #FFFFFF;
+    --accent: #064E3B;
+    --glass-bg: rgba(30, 41, 59, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --shadow-ambient: 0 20px 50px -12px rgba(0, 0, 0, 0.3);
+  }
+
+  body {
+    @apply bg-[var(--bg-app)] text-[var(--text-app)] antialiased transition-colors duration-700;
+    font-family: var(--font-sans);
+    letter-spacing: -0.022em;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+    line-height: 1.1;
+  }
+
+  select option {
+    background-color: var(--clay-surface);
+    color: var(--text-app);
+  }
+}
+
+@utility clay {
+  background-color: var(--clay-surface);
+  box-shadow: 
+    inset 0 2px 4px var(--clay-shadow-light),
+    inset 0 -2px 4px var(--clay-shadow-dark),
+    var(--shadow-ambient);
+  border: none;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@utility clay-active {
+  box-shadow: 
+    inset 0 4px 8px var(--clay-shadow-dark),
+    inset 0 -1px 2px var(--clay-shadow-light);
+  transform: translateY(2px) scale(0.98);
+}
+
+@utility glass {
+  backdrop-filter: blur(40px) saturate(180%);
+  background-color: var(--glass-bg);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--shadow-ambient);
+}
+
+.clay-btn {
+  @apply clay px-8 py-4 rounded-2xl font-semibold flex items-center justify-center gap-3 hover:scale-[1.02] active:clay-active;
+  background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+  color: var(--primary-foreground);
+}
+
+.clay-input {
+  @apply glass border-none focus:ring-4 focus:ring-emerald-500/20 outline-none px-6 py-4 rounded-2xl w-full text-[var(--text-app)] placeholder:text-slate-400 transition-all duration-300;
+}
+
+.clay-card {
+  @apply clay p-10 md:p-14 rounded-[3rem];
+}
